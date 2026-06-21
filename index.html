@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="es" style="background:#020810;">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Génesis Sosa · Auditoría TI & Riesgo Tecnológico</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background-color: #020810 !important;
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* GRID OVERLAY - inline not fixed */
+  .page-bg {
+    background-color: #020810;
+    background-image:
+      linear-gradient(rgba(0,255,229,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,255,229,0.035) 1px, transparent 1px);
+    background-size: 48px 48px;
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%; height: 64px;
+    background-color: #020810;
+    border-bottom: 1px solid #0d1e32;
+  }
+  .nav-logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px; font-weight: 700;
+    color: #00ffe5; letter-spacing: 0.02em;
+  }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a {
+    color: #8ab4d4; text-decoration: none;
+    font-size: 13px; font-weight: 500;
+    letter-spacing: 0.05em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: #00ffe5; }
+
+  /* SECTIONS */
+  .hero {
+    background-color: #020810;
+    padding: 100px 5% 80px;
+  }
+  .section-dark {
+    background-color: #020810;
+    padding: 80px 5%;
+  }
+  .section-darker {
+    background-color: #030b16;
+    padding: 80px 5%;
+  }
+
+  /* HERO */
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+    color: #00ffe5; margin-bottom: 28px;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block; width: 32px; height: 2px; background: #00ffe5;
+  }
+  .hero-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(52px, 9vw, 96px);
+    font-weight: 700; line-height: 1.0;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+    margin-bottom: 12px;
+  }
+  .hero-name span { color: #00ffe5; }
+  .hero-role {
+    font-size: clamp(17px, 2.5vw, 24px);
+    font-weight: 300; color: #8ab4d4;
+    margin-bottom: 32px;
+  }
+  .hero-desc {
+    max-width: 680px; font-size: 16px;
+    color: #8ab4d4; line-height: 1.8; margin-bottom: 48px;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: #00ffe5; color: #020810;
+    font-weight: 700; font-size: 14px;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 16px 32px; border-radius: 4px; text-decoration: none;
+    transition: box-shadow 0.3s, transform 0.2s;
+  }
+  .hero-cta:hover { box-shadow: 0 0 32px rgba(0,255,229,0.4); transform: translateY(-2px); }
+
+  /* KPI STRIP */
+  .kpi-strip {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 1px; background: #0d1e32;
+    border: 1px solid #0d1e32; border-radius: 8px; overflow: hidden;
+    margin-bottom: 0;
+  }
+  .kpi-item {
+    background-color: #060f1c;
+    padding: 32px 24px; position: relative;
+  }
+  .kpi-item::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, #00ffe5, transparent);
+  }
+  .kpi-value {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 40px; font-weight: 700;
+    color: #00ffe5; line-height: 1; margin-bottom: 6px;
+  }
+  .kpi-label { font-size: 13px; color: #8ab4d4; }
+
+  /* SECTION HEADER */
+  .section-label {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+    color: #00ffe5; margin-bottom: 12px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-label::after { content: ''; flex: 0 0 40px; height: 1px; background: #00ffe5; }
+  .section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(28px, 4vw, 44px); font-weight: 700;
+    color: #ffffff; line-height: 1.15; margin-bottom: 48px;
+  }
+
+  /* EXPERTISE GRID */
+  .expertise-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2px; background: #0d1e32;
+    border: 1px solid #0d1e32; border-radius: 8px; overflow: hidden;
+  }
+  .expertise-card {
+    background-color: #060f1c;
+    padding: 32px 24px; transition: background 0.2s;
+  }
+  .expertise-card:hover { background-color: #091526; }
+  .expertise-icon {
+    width: 48px; height: 48px;
+    background: rgba(0,255,229,0.08);
+    border: 1px solid rgba(0,255,229,0.25);
+    border-radius: 8px; display: flex; align-items: center;
+    justify-content: center; font-size: 22px; margin-bottom: 18px;
+  }
+  .expertise-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px; font-weight: 600;
+    color: #ffffff; margin-bottom: 8px;
+  }
+  .expertise-desc { font-size: 13px; color: #8ab4d4; line-height: 1.7; }
+
+  /* TIMELINE */
+  .timeline { position: relative; }
+  .timeline::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+    width: 1px; background: linear-gradient(to bottom, #00ffe5, transparent);
+  }
+  .timeline-item { padding-left: 40px; margin-bottom: 52px; position: relative; }
+  .timeline-item::before {
+    content: ''; position: absolute; left: -5px; top: 8px;
+    width: 11px; height: 11px; border-radius: 50%;
+    background: #00ffe5; box-shadow: 0 0 10px #00ffe5;
+  }
+  .timeline-period {
+    font-size: 12px; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; color: #00ffe5; margin-bottom: 4px;
+  }
+  .timeline-company {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 20px; font-weight: 700; color: #ffffff; margin-bottom: 2px;
+  }
+  .timeline-role { font-size: 14px; color: #8ab4d4; margin-bottom: 18px; }
+  .timeline-bullets { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .timeline-bullets li {
+    font-size: 14px; color: #8ab4d4;
+    padding-left: 20px; position: relative; line-height: 1.7;
+  }
+  .timeline-bullets li::before {
+    content: '▸'; position: absolute; left: 0;
+    color: #00ffe5; font-size: 11px; top: 3px;
+  }
+  .timeline-bullets li strong { color: #ffffff; font-weight: 600; }
+
+  /* METRICS PANEL */
+  .metrics-panel {
+    background-color: #060f1c;
+    border: 1px solid #0d1e32;
+    border-radius: 8px; overflow: hidden; margin-top: 20px;
+  }
+  .metrics-header {
+    padding: 14px 24px; border-bottom: 1px solid #0d1e32;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: #4a6a8a;
+  }
+  .metrics-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 24px; border-bottom: 1px solid #0d1e32; gap: 24px;
+  }
+  .metrics-row:last-child { border-bottom: none; }
+  .metric-name { font-size: 13px; color: #8ab4d4; flex: 1; }
+  .metric-bar-wrap { flex: 2; display: flex; align-items: center; gap: 16px; }
+  .metric-bar-bg {
+    flex: 1; height: 6px; background: #0d1e32; border-radius: 3px; overflow: hidden;
+  }
+  .metric-bar-fill {
+    height: 100%; border-radius: 3px;
+    background: linear-gradient(90deg, #00ffe5, #2979ff);
+  }
+  .metric-val {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px; font-weight: 700; color: #00ffe5;
+    min-width: 52px; text-align: right;
+  }
+
+  /* FRAMEWORKS */
+  .frameworks-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+  .framework-tag {
+    padding: 9px 18px; border: 1px solid #0d1e32; border-radius: 4px;
+    font-size: 13px; font-weight: 600; letter-spacing: 0.04em;
+    color: #8ab4d4; background-color: #060f1c;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .framework-tag:hover { border-color: #00ffe5; color: #00ffe5; }
+
+  /* TOOLS */
+  .tools-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 10px; margin-top: 14px;
+  }
+  .tool-card {
+    background-color: #060f1c; border: 1px solid #0d1e32;
+    border-radius: 6px; padding: 14px;
+    font-size: 13px; font-weight: 500; color: #8ab4d4;
+    display: flex; align-items: center; gap: 10px;
+    transition: border-color 0.2s;
+  }
+  .tool-card:hover { border-color: #00ffe5; color: #ffffff; }
+  .tool-dot { width: 8px; height: 8px; border-radius: 50%; background: #00ffe5; flex-shrink: 0; }
+
+  /* CERTS */
+  .certs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .cert-card {
+    background-color: #060f1c; border: 1px solid #0d1e32;
+    border-left: 3px solid #00ffe5;
+    border-radius: 0 6px 6px 0; padding: 20px 22px;
+  }
+  .cert-name { font-weight: 600; font-size: 15px; margin-bottom: 4px; color: #ffffff; }
+  .cert-meta { font-size: 12px; color: #8ab4d4; }
+
+  /* CONTACT */
+  .contact-box {
+    background-color: #060f1c;
+    border: 1px solid #0d1e32; border-radius: 8px;
+    padding: 64px; text-align: center;
+  }
+  .contact-box h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(24px, 3vw, 38px); font-weight: 700;
+    color: #ffffff; margin-bottom: 12px;
+  }
+  .contact-box p { color: #8ab4d4; margin-bottom: 40px; font-size: 15px; }
+  .contact-links { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+  .contact-link {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 24px; border-radius: 4px; text-decoration: none;
+    font-weight: 600; font-size: 14px; letter-spacing: 0.03em;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .contact-link-primary { background: #00ffe5; color: #020810; }
+  .contact-link-primary:hover { box-shadow: 0 0 24px rgba(0,255,229,0.4); transform: translateY(-2px); }
+  .contact-link-secondary {
+    background: transparent; color: #8ab4d4;
+    border: 1px solid #0d1e32;
+  }
+  .contact-link-secondary:hover { border-color: #00ffe5; color: #00ffe5; }
+
+  /* FOOTER */
+  footer {
+    text-align: center; padding: 28px 5%;
+    font-size: 12px; color: #3d5a7a;
+    border-top: 1px solid #0d1e32;
+    background-color: #020810;
+  }
+
+  /* DIVIDER */
+  .label-small {
+    font-size: 12px; color: #4a6a8a; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 14px;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+    .expertise-grid { grid-template-columns: repeat(2, 1fr); }
+    .certs-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .contact-box { padding: 40px 24px; }
+  }
+  @media (max-width: 600px) {
+    .kpi-strip { grid-template-columns: 1fr 1fr; }
+    .expertise-grid { grid-template-columns: 1fr; }
+    .hero-name { font-size: 44px; }
+    .hero { padding: 80px 5% 60px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="page-bg">
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">GS · Portfolio</div>
+  <div class="nav-links">
+    <a href="#expertise">Expertise</a>
+    <a href="#experience">Experiencia</a>
+    <a href="#impact">Impacto</a>
+    <a href="#contact">Contacto</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Senior Consultant · Big Four · +10 años de experiencia</div>
+  <h1 class="hero-name">Génesis<br><span>Sosa</span></h1>
+  <p class="hero-role">Auditoría TI · Riesgo Tecnológico · Gobierno y Control Interno</p>
+  <p class="hero-desc">
+    Especialista con más de 10 años de experiencia progresiva en auditoría de sistemas, gestión de riesgos tecnológicos y control interno. Actualmente Senior Consultant en Deloitte, con trayectoria multinacional en proyectos de alto impacto para empresas de primer nivel en Chile, México, Perú, Argentina, Colombia y Uruguay.
+  </p>
+  <a href="#contact" class="hero-cta">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 .98h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.83a16 16 0 006.08 6.08l1.21-1.21a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+    Conectar
+  </a>
+</div>
+
+<!-- KPI STRIP -->
+<div class="section-darker">
+  <div class="kpi-strip">
+    <div class="kpi-item">
+      <div class="kpi-value">+10</div>
+      <div class="kpi-label">años de experiencia profesional</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-value">6</div>
+      <div class="kpi-label">países con proyectos activos</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-value">74+</div>
+      <div class="kpi-label">controles ERP auditados</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-value">40%</div>
+      <div class="kpi-label">reducción de tiempos con IA aplicada</div>
+    </div>
+  </div>
+</div>
+
+<!-- EXPERTISE -->
+<div class="section-dark" id="expertise">
+  <div class="section-label">Áreas de Especialización</div>
+  <h2 class="section-title">Lo que hago.</h2>
+  <div class="expertise-grid">
+    <div class="expertise-card">
+      <div class="expertise-icon">🔍</div>
+      <div class="expertise-title">Auditoría TI</div>
+      <div class="expertise-desc">Ejecución y supervisión de pruebas de control de accesos, gestión de cambios y operaciones de TI bajo estándares SOX, PCAOB e ISAE 3402. Identificación de hallazgos escalados como deficiencias significativas.</div>
+    </div>
+    <div class="expertise-card">
+      <div class="expertise-icon">🛡️</div>
+      <div class="expertise-title">Gobierno y Riesgo Tecnológico</div>
+      <div class="expertise-desc">Identificación y contención de riesgos críticos en sistemas ERP, incluyendo accesos indebidos, fugas de información y fallas de parametrización. Marco de referencia: COBIT 2019, ISO 27001 y COSO.</div>
+    </div>
+    <div class="expertise-card">
+      <div class="expertise-icon">📋</div>
+      <div class="expertise-title">Reportes SOC & Aseguramiento</div>
+      <div class="expertise-desc">Supervisión de reportes SOC bajo estándares AICPA/PCAOB, optimizando el alcance de pruebas y cerrando brechas entre proveedor y entidad usuaria en proyectos multinacionales.</div>
+    </div>
+    <div class="expertise-card">
+      <div class="expertise-icon">📊</div>
+      <div class="expertise-title">Analytics & BI Aplicado</div>
+      <div class="expertise-desc">Diseño de dashboards en Power BI para monitoreo de equipos, calidad y cumplimiento. Implementación de IA en papeles de trabajo con reducción de tiempos del 30–40%.</div>
+    </div>
+    <div class="expertise-card">
+      <div class="expertise-icon">✅</div>
+      <div class="expertise-title">Calidad & Control Interno</div>
+      <div class="expertise-desc">Gestión de revisiones de calidad y aceptación de clientes bajo normas internas. Experiencia en ISO 9001, mejora continua y coordinación de acciones correctivas en entornos industriales.</div>
+    </div>
+    <div class="expertise-card">
+      <div class="expertise-icon">⚙️</div>
+      <div class="expertise-title">Gestión de Operaciones</div>
+      <div class="expertise-desc">Liderazgo de equipos de hasta 30 personas, operaciones multitienda, logística e inventarios. Monitoreo de KPIs comerciales con cumplimiento consistente de metas operativas.</div>
+    </div>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<div class="section-darker" id="experience">
+  <div class="section-label">Trayectoria</div>
+  <h2 class="section-title">Experiencia Profesional</h2>
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-period">2022 – Actualidad</div>
+      <div class="timeline-company">Deloitte</div>
+      <div class="timeline-role">Senior Consultant – Riesgo Tecnológico, Data & Analytics | Audit & Assurance · Santiago, Chile</div>
+      <ul class="timeline-bullets">
+        <li>Lideré la identificación y contención de riesgos críticos en <strong>74 controles automáticos y 44 interfaces</strong> en múltiples sistemas ERP de un grupo multinacional de retail de primer nivel, garantizando la integridad operativa y la <strong>certificación SOX a tiempo</strong>.</li>
+        <li>Supervisé <strong>23 reportes SOC</strong> optimizando el alcance de pruebas, eliminando trabajo redundante y logrando que el cliente asumiera plena responsabilidad sobre sus controles.</li>
+        <li>Implementé <strong>IA y analítica avanzada</strong> en papeles de trabajo, reduciendo tiempos entre <strong>30% y 40%</strong> y mejorando la consistencia entre equipos.</li>
+        <li>Ejecuté pruebas de control de accesos, gestión de cambios y operaciones de TI, identificando hallazgos escalados como <strong>deficiencias significativas</strong> en clientes de alto volumen.</li>
+        <li>Participé en <strong>3 auditorías SOX/PCAOB</strong> con interacción directa en aproximadamente <strong>7 entidades en distintos países</strong> de Latinoamérica.</li>
+        <li>Diseñé desde cero un <strong>dashboard en Power BI</strong> para monitoreo del avance del equipo, mejorando la comunicación con clientes internos y externos.</li>
+        <li>Desarrollé dashboard de calidad para monitoreo de <strong>+660 revisiones (FY2024)</strong>, logrando una <strong>mejora del 40%</strong> en cumplimiento del área.</li>
+        <li>Gestioné la integración de <strong>80 proveedores</strong> al sistema interno en un plazo de 1 año, habilitando la reventa de licencias de software.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-period">2017 – 2022</div>
+      <div class="timeline-company">Millennials Management SPA</div>
+      <div class="timeline-role">Supervisora de Operaciones · Santiago & Viña del Mar, Chile</div>
+      <ul class="timeline-bullets">
+        <li>Lideré la apertura y operación de <strong>9 tiendas</strong> en 2 ciudades, gestionando un equipo de hasta <strong>30 personas</strong>, logística, inventarios y proveedores.</li>
+        <li>Monitoreé KPIs comerciales logrando un <strong>crecimiento de ventas del 10–15%</strong> interanual, manteniendo el margen operativo dentro del presupuesto asignado.</li>
+        <li>Coordiné operaciones simultáneas garantizando estándares de calidad con <strong>cumplimiento del 100%</strong> de metas comerciales y operativas.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-period">2016 – 2017</div>
+      <div class="timeline-company">Pirámide Seguros</div>
+      <div class="timeline-role">Analista Liquidadora de Siniestros · Trujillo, Venezuela</div>
+      <ul class="timeline-bullets">
+        <li>Analicé y liquidé entre <strong>50 y 80 siniestros mensuales</strong>, asegurando el cumplimiento normativo en cada resolución.</li>
+        <li>Ejecuté campaña de reembolsos que se convirtió en <strong>caso de éxito replicado en otras sucursales</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-period">2015 – 2016</div>
+      <div class="timeline-company">Telefónica Venezuela</div>
+      <div class="timeline-role">Ejecutiva Back Office · Trujillo, Venezuela</div>
+      <ul class="timeline-bullets">
+        <li>Resolví aproximadamente <strong>20 casos diarios</strong> de incidencias técnicas y comerciales coordinando con equipos de Soporte y Servicio Técnico.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-period">2014 – 2015</div>
+      <div class="timeline-company">Pirelli Venezuela</div>
+      <div class="timeline-role">Pasante de Calidad · Guacara, Venezuela</div>
+      <ul class="timeline-bullets">
+        <li>Implementé acciones correctivas bajo <strong>ISO 9001</strong>, contribuyendo a la <strong>reducción del 20% de no conformidades</strong>.</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- IMPACT -->
+<div class="section-dark" id="impact">
+  <div class="section-label">Métricas</div>
+  <h2 class="section-title">Impacto Cuantificado</h2>
+  <div class="metrics-panel">
+    <div class="metrics-header">Indicadores Clave de Desempeño</div>
+    <div class="metrics-row">
+      <div class="metric-name">Reducción de tiempos con IA aplicada</div>
+      <div class="metric-bar-wrap">
+        <div class="metric-bar-bg"><div class="metric-bar-fill" style="width:40%"></div></div>
+        <div class="metric-val">-40%</div>
+      </div>
+    </div>
+    <div class="metrics-row">
+      <div class="metric-name">Mejora en cumplimiento de calidad (FY2024)</div>
+      <div class="metric-bar-wrap">
+        <div class="metric-bar-bg"><div class="metric-bar-fill" style="width:40%"></div></div>
+        <div class="metric-val">+40%</div>
+      </div>
+    </div>
+    <div class="metrics-row">
+      <div class="metric-name">Crecimiento de ventas gestionado</div>
+      <div class="metric-bar-wrap">
+        <div class="metric-bar-bg"><div class="metric-bar-fill" style="width:15%"></div></div>
+        <div class="metric-val">+15%</div>
+      </div>
+    </div>
+    <div class="metrics-row">
+      <div class="metric-name">No conformidades reducidas (ISO 9001)</div>
+      <div class="metric-bar-wrap">
+        <div class="metric-bar-bg"><div class="metric-bar-fill" style="width:20%"></div></div>
+        <div class="metric-val">-20%</div>
+      </div>
+    </div>
+    <div class="metrics-row">
+      <div class="metric-name">Cumplimiento de metas operativas</div>
+      <div class="metric-bar-wrap">
+        <div class="metric-bar-bg"><div class="metric-bar-fill" style="width:100%"></div></div>
+        <div class="metric-val">100%</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FRAMEWORKS & TOOLS -->
+<div class="section-darker">
+  <div class="section-label">Stack Técnico</div>
+  <h2 class="section-title">Frameworks & Herramientas</h2>
+  <div style="margin-bottom:36px;">
+    <p class="label-small">Marcos y Estándares</p>
+    <div class="frameworks-grid">
+      <div class="framework-tag">COBIT 2019</div>
+      <div class="framework-tag">ISO 27001</div>
+      <div class="framework-tag">COSO</div>
+      <div class="framework-tag">ISAE 3402</div>
+      <div class="framework-tag">SOX</div>
+      <div class="framework-tag">AICPA</div>
+      <div class="framework-tag">PCAOB</div>
+      <div class="framework-tag">ISO 9001</div>
+    </div>
+  </div>
+  <div>
+    <p class="label-small">Herramientas Tecnológicas</p>
+    <div class="tools-grid">
+      <div class="tool-card"><div class="tool-dot"></div>Power BI</div>
+      <div class="tool-card"><div class="tool-dot"></div>Microsoft 365</div>
+      <div class="tool-card"><div class="tool-dot"></div>ServiceNow</div>
+      <div class="tool-card"><div class="tool-dot"></div>SAP</div>
+      <div class="tool-card"><div class="tool-dot"></div>IA Aplicada a Auditoría</div>
+    </div>
+  </div>
+</div>
+
+<!-- CERTS & EDU -->
+<div class="section-dark">
+  <div class="section-label">Formación</div>
+  <h2 class="section-title">Educación & Certificaciones</h2>
+  <div class="certs-grid">
+    <div class="cert-card">
+      <div class="cert-name">Ingeniería Industrial</div>
+      <div class="cert-meta">Universidad Valle del Momboy · Venezuela · 2014</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-name">Especialidad en Gerencia de Empresas</div>
+      <div class="cert-meta">Universidad Valle del Momboy · Venezuela</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-name">IT Specialist – Deloitte</div>
+      <div class="cert-meta">Certificación anual · Auditoría de Sistemas y Riesgos TI</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-name">Certificado Profesional Google AI</div>
+      <div class="cert-meta">7 cursos en uso práctico de Inteligencia Artificial · 2026</div>
+    </div>
+  </div>
+  <div style="margin-top:28px;">
+    <p class="label-small">Idiomas</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;">
+      <div class="tool-card"><div class="tool-dot"></div>Español · Nativo</div>
+      <div class="tool-card"><div class="tool-dot"></div>Inglés · B1 Intermedio</div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="section-darker" id="contact">
+  <div class="contact-box">
+    <h2>¿Trabajamos juntos?</h2>
+    <p>Disponible para proyectos de auditoría TI, consultoría de riesgos tecnológicos y control interno.</p>
+    <div class="contact-links">
+      <a href="mailto:sosagenesism@gmail.com" class="contact-link contact-link-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 01-2.06 0L2 7"/></svg>
+        sosagenesism@gmail.com
+      </a>
+      <a href="https://linkedin.com/in/genesismsosa" target="_blank" class="contact-link contact-link-secondary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+      <a href="tel:+56932862001" class="contact-link contact-link-secondary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 .98h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.83a16 16 0 006.08 6.08l1.21-1.21a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        +56 9 3286 2001
+      </a>
+    </div>
+  </div>
+</div>
+
+</div><!-- end page-bg -->
+
+<footer>© 2026 Génesis Sosa · Auditoría TI & Riesgo Tecnológico</footer>
+
+</body>
+</html>
